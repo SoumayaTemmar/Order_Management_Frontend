@@ -1,0 +1,34 @@
+<p>Administration des Commandes> Suivre les Commandes>Historique</p>
+
+<div *ngIf="!listOrders.length" class="empty">
+  <img src="assets/empty-folder.jpg"  alt="empty-folder">
+</div>
+
+<div class="container mb-3 d-flex" style="max-width: 600px; flex-wrap: wrap;" *ngIf="listOrders.length">
+  <canvas  baseChart [data]="barChartData" [options]="barChartOptions" [type]="'bar'"></canvas>
+</div>
+
+<div class="table-container">
+  <table class="table table-striped" *ngIf="listOrders.length" style="width: 600px; text-align: center;">
+    <thead>
+        <tr>
+          <th scope="col">Le Mois</th>
+          <th scope="col">Ventes Totales</th>
+          
+        </tr>
+    </thead>
+    <tbody>
+
+      <tr *ngFor="let order of listOrders" >
+        <td>{{order.month}}</td>
+        <td>{{order.totalSales}} &nbsp; DA</td>
+      </tr> 
+
+      
+    </tbody>
+  </table>
+
+</div>
+
+
+

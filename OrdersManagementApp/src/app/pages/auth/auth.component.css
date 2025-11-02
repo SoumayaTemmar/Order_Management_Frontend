@@ -1,0 +1,52 @@
+
+form{
+   width: 500px;
+   max-width: 600px;
+   margin: 3em auto;
+}
+
+input{
+   padding: 0.7em;
+   color: gray;
+   font-weight: 400;
+}
+#title{
+   text-align: center;
+   font-family: "Mv boli";
+   color:#0D6EFD;
+   text-shadow: 0 0 1px black;
+   font-size: 2em;
+   margin-top: 2em;
+   cursor: pointer;
+}
+
+/* images*/
+#cupcake{
+   width: 200px;
+   object-fit: cover;
+   position: absolute;
+   transform: rotateZ(35deg);
+   bottom: 40px;
+   left: 40px;
+   border-radius: 10px;
+   cursor: pointer;
+   transition: transform 0.15s ease;
+}
+#donut{
+   position: absolute;
+   width: 220px;
+   object-fit: cover;
+   transform: rotateZ(-15deg);
+   right: 50px;
+   bottom: 100px;
+   transition: width 0.15s ease;
+   cursor: pointer;
+}
+
+#donut:hover{
+   width: 230px;
+}
+
+#cupcake:hover{
+   transform: rotateZ(-35deg);
+}

@@ -1,0 +1,74 @@
+<p>Administration> Gestion des Utilisateurs> Corbeille</p>
+<!--search bar -->
+<div class="searchContainer d-flex mb-4" *ngIf="listUsers.length">
+  <input type="text" [(ngModel)]="searchTerm" class="form-control searchBar" placeholder="Rechercher...">
+  <select class="form-select selectBar" [(ngModel)]="keyTerm">
+    <option selected value="lastName">Nom</option>
+    <option value="firstName">Prenom</option>
+    <option value="roles">Role</option>
+    <option value="username">Nom d'Utilisateur</option>
+    <option value="tel">Tel</option>
+  </select>
+</div>
+
+<!--list of deleted users -->
+<div *ngIf="!listUsers.length" class="empty">
+  <img src="assets/empty-folder.jpg"  alt="empty-folder">
+</div>
+<table class="table table-striped" *ngIf="listUsers.length">
+  <thead>
+      <tr>
+         <th scope="col">Nom</th>
+         <th scope="col">Prenom</th>
+         <th scope="col">Nom d'utilisateur</th>
+         <th scope="col">Tel</th>
+         <th scope="col">Role</th>
+         <th scope="col">Actions</th>
+      </tr>
+  </thead>
+  <tbody>
+
+    <tr *ngFor="let user of listUsers| filter:searchTerm:keyTerm" >
+      <td>{{user.lastName}}</td>
+      <td>{{user.firstName}}</td>
+      <td>{{user.username}}</td>
+      <td>{{user.tel?? '-'}}</td>
+      <td>{{user.roles[0]}}</td>
+
+      <td>
+         <button (click)="RestoreUser(user.id)" class="actions">
+            <i class="fa-solid fa-repeat" style="color: rgb(5, 111, 5);"></i>
+         </button>
+         <button (click)="DeleteUserPermenantly(user.id)" class="actions">
+            <i class="fa-solid fa-trash-can" style="color: #830e0e;"></i>
+         </button>
+         
+      </td>
+    </tr> 
+
+    
+  </tbody>
+</table>
+
+<!-- pagination implementation -->
+<nav aria-label="Page navigation example" *ngIf="listUsers.length">
+  <ul class="pagination justify-content-center">
+    <li class="page-item" [class.disabled]="page===0" >
+      <a class="page-link" (click)="previousPage()" aria-label="Previous"
+       [style.pointer-events]="page === 0? 'none': 'auto'" style="cursor: pointer;">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+    <li class="page-item" *ngFor="let i of range(totalPages)" style="cursor: pointer;">
+      <a class="page-link"(click)="goToPage(i)" [class.active]="i === page">{{i+1}}</a>
+    </li>
+
+    <li class="page-item" [class.disabled]="page===totalPages-1">
+      <a class="page-link" (click)="nextPage()" aria-label="Next" 
+      [style.pointer-events]="page===totalPages-1 ? 'none': 'auto'" style="cursor: pointer;">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+

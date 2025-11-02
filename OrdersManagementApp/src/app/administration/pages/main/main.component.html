@@ -1,0 +1,71 @@
+<app-nav-bar></app-nav-bar>
+
+<div class="d-flex">
+   <div class="boreder-end sidb">
+      <h5 class="navtitle">
+         <i class="fa-solid fa-user-tie"></i>
+         Administration
+      </h5>
+      <div class="accordion" id="accordionPanelsStayOpenExample">
+         <div class="accordion-item">
+            <h2 class="accordion-header">
+               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                  Gestion Des Utilisateurs
+               </button>
+            </h2>
+            <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show">
+               <div class="accordion-body">
+                  <!--goup list of sub links-->
+                  <div class="list-group list-group-flush">
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="users" >
+                     <i class="fa-solid fa-user-plus" style="color: #0e6523;"></i>
+                     utilisateur
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="list-users">
+                     <i class="fa-solid fa-list-ul" style="color: #701cc4;"></i>
+                     Liste des utilisateurs
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="users-trash">
+                     <i class="fa-solid fa-trash-can" style="color: #830e0e;"></i>
+                     corbeille
+                  </button>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div class="accordion" id="accordion2">
+         <div class="accordion-item">
+            <h2 class="accordion-header">
+               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsetwo" aria-expanded="true" aria-controls="collapsetwo">
+                  Gestion Des Produits
+               </button>
+            </h2>
+            <div id="collapsetwo" class="accordion-collapse collapse">
+               <div class="accordion-body">
+                  <!--goup list of sub links-->
+                  <div class="list-group list-group-flush">
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="products" >
+                     <i class="fa-solid fa-circle-plus" style="color: #0e6523;"></i>
+                     produit
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="list-products">
+                     <i class="fa-solid fa-list-ul" style="color: #701cc4;"></i>
+                     Liste des Produits
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="products-trash">
+                     <i class="fa-solid fa-trash-can" style="color: #830e0e;"></i>
+                     corbeille
+                  </button>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="flex-grow-1 p-3">
+      <router-outlet></router-outlet>
+   </div>
+</div>

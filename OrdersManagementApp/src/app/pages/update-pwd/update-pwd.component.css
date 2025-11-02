@@ -1,0 +1,13 @@
+form{
+   margin:4em auto;
+   width: 500px;
+}
+label{
+   margin: 0.7em 0;
+   color: gray;
+   font-weight: 500;
+}
+
+button{
+   margin-top: 1em;
+}

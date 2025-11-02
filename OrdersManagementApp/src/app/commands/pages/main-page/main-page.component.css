@@ -1,0 +1,31 @@
+.list-group-item a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.list-group-item a.active {
+  font-weight: bold;
+  color: #0d6efd;
+}
+.btnTS{
+   text-decoration: none;
+   border-bottom: 1px solid rgb(166, 166, 225);
+   border-radius: 0;
+   padding-bottom: 15px;
+   padding-left: 0;
+   color: black;
+
+}
+.navtitle{
+   color: gray;
+   text-align: center;
+   padding-bottom: 7px;
+   margin-top: 13px;
+}
+.sidb{
+   background-color: white;
+   min-width: 265px;
+   max-width: 265px;
+   min-height: 100vh;
+   border-right: 1px solid lightgray;
+}

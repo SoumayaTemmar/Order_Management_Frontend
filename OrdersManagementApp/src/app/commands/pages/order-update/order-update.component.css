@@ -1,0 +1,56 @@
+.centerC{
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+td{
+   padding: 1em;
+}
+.title, #total{
+   color: gray;
+   font-weight: 500;
+}
+.plus{
+   margin: 0;
+}
+#total{
+   border-left: 3px solid green;
+   margin: 0;
+   padding-left: 0.5em;
+}
+.empty{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 50vh;
+}
+img{
+   width: 150px;
+}
+.productImg{
+   width: 50px; 
+   height: 37px;
+   object-fit: cover;
+   border-radius: 7px;
+}
+
+.actions{
+   border: none;
+   background-color: transparent;
+}
+td{
+   width: 220px;
+}
+input{
+   cursor: pointer;
+}
+
+.tItems{
+   margin-top: 1em;
+}
+.alert{
+   width: 600px;
+   margin-top: 0.5em;
+   
+}

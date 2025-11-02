@@ -1,0 +1,73 @@
+<app-nav-bar></app-nav-bar>
+
+<div class="d-flex">
+   <div class="boreder-end sidb">
+      <h5 class="navtitle">
+         <i class="fa-solid fa-user-tie"></i>
+         Administration des Commandes
+      </h5>
+
+      <div class="accordion" id="accordion2" *ngIf="roles[0] == 'ADMIN' || roles[0] == 'VENDEUR'">
+         <div class="accordion-item">
+            <h2 class="accordion-header">
+               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsetwo" aria-expanded="true" aria-controls="collapsetwo">
+                  Gestion Des Commandes
+               </button>
+            </h2>
+            <div id="collapsetwo" class="accordion-collapse collapse">
+               <div class="accordion-body">
+                  <!--goup list of sub links-->
+                  <div class="list-group list-group-flush">
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="add-order" >
+                     <i class="fa-solid fa-circle-plus" style="color: #0e6523;"></i>
+                     Commande
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="list-orders">
+                     <i class="fa-solid fa-list-ul" style="color: #701cc4;"></i>
+                     Liste des Commandes
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action" routerLink="trash-orders">
+                     <i class="fa-solid fa-trash-can" style="color: #830e0e;"></i>
+                     corbeille
+                  </button>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <div class="accordion" id="accordion3" *ngIf="roles[0] == 'ADMIN' || roles[0] == 'RESPONSABLE_CMD'">
+         <div class="accordion-item">
+            <h2 class="accordion-header">
+               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" aria-controls="collapsetwo">
+                  Suivre les Commandes
+               </button>
+            </h2>
+            <div id="collapse3" class="accordion-collapse collapse">
+               <div class="accordion-body">
+                  <!--goup list of sub links-->
+                  <div class="list-group list-group-flush">
+                  
+                     <button type="button" class="list-group-item list-group-item-action" routerLink="list-orders-B">
+                        <i class="fa-solid fa-list-ul" style="color: #701cc4;"></i>
+                        Liste des Commandes
+                     </button>
+                     <button type="button" class="list-group-item list-group-item-action" routerLink="orders-done">
+                       <i class="fa-solid fa-check" style="color: #0e6523;"></i>
+                        Commandes Terminées
+                     </button>
+                     <button type="button" class="list-group-item list-group-item-action" routerLink="orders-delivered">
+                        <i class="fa-solid fa-box" style="color: rgb(188, 114, 54)"></i>
+                        Historique
+                     </button> 
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="flex-grow-1 p-3">
+      <router-outlet></router-outlet>
+   </div>
+</div>

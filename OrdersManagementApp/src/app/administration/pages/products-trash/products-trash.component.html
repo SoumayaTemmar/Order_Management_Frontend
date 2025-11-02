@@ -1,0 +1,79 @@
+<p>Administration> Gestion des Produits> Corbeille</p>
+
+<!--search bar -->
+<div class="searchContainer d-flex mb-4" *ngIf="listProducts.length">
+  <input type="text" [(ngModel)]="searchTerm" class="form-control searchBar" placeholder="Rechercher...">
+  <select class="form-select selectBar" [(ngModel)]="keyTerm">
+    <option selected value="name">Nom</option>
+    <option value="priceAtelier">Prix Atelier</option>
+    <option value="shopPrice">Prix Magasin</option>
+  </select>
+</div>
+
+<!--list of deleted products -->
+<div *ngIf="!listProducts.length" class="empty">
+  <img  src="assets/empty-folder.jpg"  alt="empty-folder">
+</div>
+<table class="table table-striped" *ngIf="listProducts.length">
+  <thead>
+      <tr>
+         <th scope="col">Image</th>
+         <th scope="col">Nom</th>
+         <th scope="col">Prix Atelier</th>
+         <th scope="col">Prix Magasin</th>
+         <th scope="col">Crée Par</th>
+         <th scope="col">Actions</th>
+      </tr>
+  </thead>
+  <tbody>
+
+    <tr *ngFor="let product of listProducts| filter:searchTerm:keyTerm" >
+      <td>
+        <img *ngIf="product.image; else defaultImage" class="productImg" [src]="product.image" alt="image du Produit">
+      </td>
+
+      <ng-template #defaultImage>
+          <img src="assets/redCupCake.jpg" class="productImg"  alt="image de produit">
+      </ng-template>
+
+      <td>{{product.name}}</td>
+      <td>{{product.priceAtelier}} DA</td>
+      <td>{{product.shopPrice}} DA</td>
+      <td>{{product.createdBy}}</td>
+
+      <td>
+         <button (click)="restoreProduct(product.id)" class="actions">
+            <i class="fa-solid fa-repeat" style="color: rgb(5, 111, 5);"></i>
+         </button>
+         <button class="actions" (click)="DeleteProduct(product.id)">
+               <i class="fa-solid fa-trash-can" style="color: #830e0e;"></i>
+         </button>
+      </td>
+    </tr> 
+
+    
+  </tbody>
+</table>
+
+<!-- pagination implementation -->
+<nav aria-label="Page navigation example" *ngIf="listProducts.length">
+  <ul class="pagination justify-content-center">
+    <li class="page-item" [class.disabled]="page===0" >
+      <a class="page-link" (click)="previousPage()" aria-label="Previous"
+       [style.pointer-events]="page === 0? 'none': 'auto'" style="cursor: pointer;">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+    <li class="page-item" *ngFor="let i of range(totalPages)" style="cursor: pointer;">
+      <a class="page-link"(click)="goToPage(i)" [class.active]="i === page">{{i+1}}</a>
+    </li>
+
+    <li class="page-item" [class.disabled]="page===totalPages-1">
+      <a class="page-link" (click)="nextPage()" aria-label="Next" 
+      [style.pointer-events]="page===totalPages-1 ? 'none': 'auto'" style="cursor: pointer;">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+

@@ -1,0 +1,26 @@
+<app-nav-bar></app-nav-bar>
+
+<form [formGroup]="updatePwd" (ngSubmit)="onSubmit()">
+
+   <label for="old">Ancien Mot de Passe</label>
+   <input type="text" id="old" class="form-control" formControlName="oldPassword">
+
+   <label for="new">Nouveau Mot de Passe</label>
+   <input type="text" id="new" class="form-control" formControlName="newPassword">
+
+   <button type="submit" class="btn btn-primary" [disabled]="updatePwd.invalid">Enregistrer</button>
+</form>
+
+<div class="alert alert-danger" *ngIf="errorMsg" style="width: 500px; margin: auto;">
+   {{errorMsg}}
+</div>
+
+<div *ngIf="validationErr.length">
+   <div *ngFor="let err of validationErr" class="alert alert-danger mb-3" style="width: 500px; margin: auto;">
+      {{err}}
+   </div>
+</div>
+
+<div *ngIf="infoMsg" class="alert alert-success" style="width: 500px; margin: auto;">
+   {{infoMsg}} {{count}}s
+</div>

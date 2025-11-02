@@ -1,0 +1,21 @@
+<div>
+   <p id="title">Yummy Shop</p>
+   <form [formGroup]="auth" (ngSubmit)="OnSubmit()">
+      <input type="text" class="form-control mb-4" placeholder="Nom d'Utilisateur" formControlName="username">
+
+      <input type="password" class="form-control" placeholder="Mot de Passe" formControlName="password">
+      <button type="submit" class="btn btn-primary mt-3" [disabled]="auth.invalid">
+         Connexion
+      </button>
+
+      <div *ngIf="errMsg" class="alert alert-danger mt-3">
+         {{errMsg}}
+      </div>
+   </form>
+
+   
+   
+   <img src="assets/redCupCake.jpg" id="cupcake" alt="cupcake">
+   <img src="assets/donut2.jpg"  id="donut" alt="donut">
+
+</div>

@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand">
+      <img src="assets/logo.png" alt="Yummy Shop logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+         <li class="nav-item" *ngIf="roles[0] == 'ADMIN'">
+            <a class="nav-link active" aria-current="page" routerLink="/administration" routerLinkActive="active">Administration</a>
+         </li>
+         <li class="nav-item">
+            <a class="nav-link" routerLink="/orders" routerLinkActive="active">Administration Des Commandes</a>
+         </li>
+         <li class="nav-item dropdown">
+               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="fa-solid fa-user"></i>
+               </a>
+               <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" routerLink="../update-pwd">
+                     <i class="fa-solid fa-key"></i> Modifier Mot de Passe</a>
+                  </li>
+                  <li><a class="dropdown-item" (click)="logOut()">
+                     <i class="fa-solid fa-right-from-bracket"></i> Deconnexion</a>
+                  </li>
+               </ul>
+         </li>
+         </ul>
+      </div>
+  </div>
+</nav>

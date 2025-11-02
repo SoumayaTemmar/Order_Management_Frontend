@@ -1,0 +1,30 @@
+
+p{
+   color: gray;
+   font-weight: 500;
+   margin-bottom: 1em;
+}
+img{
+   width: 150px;
+
+}
+.productImg{
+   width: 50px;
+   height: 37px;
+   object-fit: cover;
+   border-radius: 7px;
+}
+.empty{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 50vh;
+}
+.actions{
+   border: none;
+   background-color: transparent;
+}
+.selectBar{
+   width: fit-content;
+   margin-left: 1em;
+}

@@ -1,0 +1,37 @@
+<p class="title">
+   Administration des Commandes> Gestion des Commandes> liste des Commandes> Explorer Commande
+</p>
+<div class="container">
+   <h3>commande #{{order.id}}</h3>
+   <p style="text-align: center; font-size: 1.3rem; margin-bottom: 1em;">Commandée Aupré {{order.atelier? "de l'Atelier": 'du Magasin'}} </p>
+
+   <p><strong>Client:</strong> &nbsp; {{order.clientFullName}}</p>
+   <p><strong>Tel:</strong> &nbsp; {{order.tel}}</p>
+   <p><strong>Date de Récupération:</strong> &nbsp; {{order.deliveryDate}}</p>
+   
+   <p><strong>Somme Tatal:</strong> &nbsp; {{order.totalPrice}} DA</p>
+
+   <table class="table">
+      <thead>
+         <tr>
+            <th>#</th>
+            <th>Item</th>
+            <th>quantité</th>
+            <th>Prix Unitaire</th>
+            <th>Total</th>
+         </tr>
+      </thead>
+      <tbody>
+         @for (item of order.items; track $index) {
+            <tr>
+               <td>{{$index}}</td>
+               <td>{{item.product.name}}</td>
+               <td>{{item.quantity}}</td>
+               <td>{{order.atelier? item.product.priceAtelier: item.product.shopPrice}} DA</td>
+               <td>{{item.total}} DA</td>
+            </tr>
+         }
+         
+      </tbody>
+   </table>
+</div>

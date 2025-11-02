@@ -1,0 +1,24 @@
+
+p{
+   color: gray;
+   font-weight: 500;
+   margin-bottom: 1em;
+}
+img{
+   width: 150px;
+
+}
+.empty{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   height: 50vh;
+}
+.actions{
+   border: none;
+   background-color: transparent;
+}
+.selectBar{
+   width: fit-content;
+   margin-left: 1em;
+}

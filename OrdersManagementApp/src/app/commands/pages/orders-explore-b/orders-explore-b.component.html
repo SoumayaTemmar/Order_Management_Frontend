@@ -1,0 +1,41 @@
+<p class="title">Administration des Commandes> Suivre les Commandes> Liste des Commandes> explorer</p>
+
+<div class="container ContC" *ngIf="order">
+   <div class="card" style="width: 40rem; margin-top: 1em;">
+      <div class="card-body">
+         <h5 class="card-title" style="color: rgb(172, 23, 23);">Commade: #{{order.id}}</h5>
+         <h6 class="card-subtitle mb-2 text-body-secondary">Client: {{order.clientFullName}}</h6>
+         
+         <ul>
+            <li><span>Date de livraison:</span> &nbsp; {{order.deliveryDate}}</li>
+            <li><span>Etat:</span>&nbsp; {{order.state}}</li>
+         </ul>
+         <p class="card-text">Cammandée Aupré {{order.atelier? "de l'Atelier": "du Magasin"}}</p>
+      </div>
+   </div>
+
+   <!--items list to check-->
+   <div>
+      <div *ngFor="let item of order.items" class="item">
+         <div>{{item.quantity}} &nbsp; {{item.product.name}}</div>
+         <div>
+            <input type="checkbox" (change)="setCheck($event, item.id)" [checked]="item.done"[disabled]="order.state == 'LIVREE'">
+         </div>
+
+      </div>
+
+      <button class="btn btn-success" [disabled]="!termine" (click)="terminateOrder()">
+         Terminée !
+      </button>
+   </div>
+   
+   <div class="alert alert-success" *ngIf="infoMsg">
+      {{infoMsg}}
+   </div>
+
+   <div class="alert alert-danger" *ngIf="errorMsg">
+      {{errorMsg}}
+   </div>
+
+</div>
+

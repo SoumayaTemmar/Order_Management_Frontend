@@ -1,0 +1,64 @@
+<p>Administration> Gestion des Utilisateurs> Ajuter Un Utilisateur</p>
+<div class="container centerc">
+   <form [formGroup]="newUser" (ngSubmit)="onSubmit()">
+      <table>
+         <tr>
+            <td>
+               <input type="text" class="form-control" placeholder="Nom" formControlName="lastName">
+            </td>
+            <td>
+               <input type="text" class="form-control" placeholder="Prenom" formControlName="firstName">
+            </td>
+            <td>
+               <input type="text" class="form-control" placeholder="Nom d'utilisateur" formControlName="username">
+            </td>
+         </tr>
+
+         <tr>
+            <td>
+               <input type="tel" placeholder="Téléphone" class="form-control" formControlName="tel">
+            </td>
+            <td>
+               <input type="text" placeholder="mdp: user1234G*" class="form-control" readonly>
+            </td>
+         </tr>
+
+         <tr>
+            <td>
+               <input type="radio" formControlName="role" value="ADMIN" class="form-check-input" id="RoleAdmin">
+               <label for="RoleAdmin">ROLE_ADMIN</label>
+            </td>
+            <td>
+               <input type="radio" formControlName="role" value="RESPONSABLE_CMD" class="form-check-input" id="RoleResponsableCmd">
+               <label for="RoleResponsableCmd">ROLE_RESPONSABLE_CMD</label>
+            </td>
+            <td>
+               <input type="radio" formControlName="role" value="VENDEUR" class="form-check-input" id="RoleVendeur">
+               <label for="RoleVendeur">ROLE_VENDEUR</label>
+            </td>
+      
+         </tr>
+      </table>
+      <button type="submit" class="btn btn-primary" [disabled]="newUser.invalid">
+         <i class="fa-solid fa-circle-plus" ></i> Ajouter
+      </button>
+       <button type="reset" class="btn btn-primary"> Nouveau </button>
+
+      
+   </form>
+
+   <div *ngIf="infoMsg" class="alert alert-success mt-3">
+      {{infoMsg}}
+   </div>
+
+   <div *ngIf="validationErr.length">
+      <div *ngFor="let val of validationErr" class="alert alert-danger mt-3">
+      {{val}}
+      </div>
+   </div>
+
+   <div *ngIf="errMsg" class="alert alert-danger mt-3">
+      {{errMsg}}
+   </div>
+</div>
+

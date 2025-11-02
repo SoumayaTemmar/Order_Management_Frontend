@@ -1,0 +1,15 @@
+.title{
+   color: gray;
+   font-weight: 500;
+}
+strong{
+   color: green;
+   border-left: 2px solid rgb(7, 94, 7);
+   padding-left: 0.5em;
+}
+h3{
+   text-align: center;
+}
+table{
+   margin-top: 2em;
+}

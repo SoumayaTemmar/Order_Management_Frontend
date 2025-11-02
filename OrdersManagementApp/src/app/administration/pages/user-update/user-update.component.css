@@ -1,0 +1,28 @@
+p{
+   color: gray;
+   font-weight: 500;
+   margin: 1em;
+}
+
+td{
+   padding: 1em;
+}
+
+label{
+   margin-left: 1em ;
+}
+.centerc{
+   display: flex;
+   flex-direction: column;
+   flex-wrap: wrap;
+   justify-content: center;
+   align-items: center;
+   padding-left: 50px;
+}
+.alert{
+   width: 600px;
+}
+button{
+   margin-top: 1em;
+   margin-left: 1em;
+}
